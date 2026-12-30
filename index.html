@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#170d22">
+<title>A Question From My Heart ❤️</title>
+<style>
+:root{--pink:#ff6b9a;--cream:#fff4eb;--gold:#ffd88a}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--cream);font-family:Georgia,"Times New Roman",serif;background:radial-gradient(ellipse at 50% 15%,#48203f 0%,#241329 45%,#100b19 100%);display:grid;place-items:center;padding:24px;overflow-x:hidden}
+.card{width:min(100%,560px);text-align:center;padding:clamp(25px,6vw,48px) clamp(20px,5vw,42px);border:1px solid #ffffff25;border-radius:28px;background:#ffffff0c;box-shadow:0 24px 80px #0008;backdrop-filter:blur(12px)}
+.eyebrow{font:600 11px/1.4 Arial,sans-serif;letter-spacing:3px;text-transform:uppercase;color:var(--gold)}
+h1{font-size:clamp(30px,7vw,47px);font-weight:normal;line-height:1.15;margin:17px 0 12px}
+.subtitle{font:14px/1.7 Arial,sans-serif;color:#e8cddc}
+.heart{font-family:Arial,sans-serif;font-size:76px;line-height:1.3;margin:15px 0;color:#ff719e;text-shadow:0 0 10px #ff4f91,0 0 25px #ff4f91,0 0 50px #ff4f91;animation:pulse 1.25s infinite}
+@keyframes pulse{0%,100%{transform:scale(1);filter:brightness(1)}50%{transform:scale(1.13);filter:brightness(1.5)}}
+button{border:0;border-radius:999px;padding:14px 24px;font:600 14px Arial,sans-serif;cursor:pointer;transition:transform .2s,filter .2s}
+button:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.primary{background:linear-gradient(135deg,#ff7da8,#f04f85);color:white;box-shadow:0 8px 24px #f04f8540}
+.secondary{background:#ffffff13;border:1px solid #ffffff30;color:var(--cream)}
+.actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:25px}
+.hidden{display:none}
+.message{font-size:clamp(17px,4vw,20px);line-height:1.85;color:#f9e8ef;margin:22px auto;max-width:440px}
+.message p{margin:0 0 14px}
+.divider{height:1px;background:linear-gradient(90deg,transparent,#ffffff50,transparent);margin:25px 0}
+.question{font-size:clamp(29px,7vw,43px);color:#ffe0a5;line-height:1.25;margin:18px 0}
+.small{font:12px/1.6 Arial,sans-serif;color:#c9b5c5;margin-top:25px}
+#answer{font:16px/1.7 Arial,sans-serif;color:#ffe4ed;margin-top:20px}
+.sparkle{position:fixed;pointer-events:none;animation:float 4s linear infinite;opacity:0}
+@keyframes float{0%{transform:translateY(30px) scale(.5);opacity:0}20%{opacity:.8}100%{transform:translateY(-100vh) scale(1.2);opacity:0}}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="eyebrow">A little message from my heart</div>
+  <section id="welcome">
+    <h1>Good afternoon,<br>my love ❤️</h1>
+    <p class="subtitle">I have something special I want to share with you.</p>
+    <div class="heart">♥</div>
+    <button class="primary" onclick="showLove()">Open my heart</button>
+  </section>
+
+  <section id="love" class="hidden">
+    <h1>I love you ❤️</h1>
+    <div class="message">
+      <p>Love is not simply about finding someone special. It is about finding someone worth choosing, again and again, through every season of life.</p>
+      <p>I cannot promise that life will always be perfect, but I can promise to keep learning, growing, and doing my best to build a beautiful future with you.</p>
+      <p>Your smile brightens my days. Your happiness matters to me, and having you in my life is something I truly cherish.</p>
+      <p>I do not just want you beside me in the beautiful moments. I want us to face life's challenges together, support each other, and keep choosing one another.</p>
+      <p>To me, love is more than a feeling. It is patience, respect, honesty, friendship, and a commitment we nurture every day.</p>
+    </div>
+    <div class="heart">💖</div>
+    <button class="primary" onclick="showQuestion()">There is one more thing...</button>
+  </section>
+
+  <section id="proposal" class="hidden">
+    <div class="eyebrow">From the bottom of my heart</div>
+    <div class="heart">❤️</div>
+    <h1 class="question">Will you marry me?</h1>
+    <p class="subtitle">I would be honoured to build the next chapter of life with you.</p>
+    <div class="actions">
+      <button class="primary" onclick="answerYes()">Yes, I will ❤️</button>
+      <button class="secondary" onclick="answerOther()">I need some time</button>
+    </div>
+    <div id="answer" aria-live="polite"></div>
+  </section>
+  <div class="small">Made with sincerity, and a heart full of hope. ❤️</div>
+</main>
+<script>
+function show(section){
+  ["welcome","love","proposal"].forEach(id=>document.getElementById(id).classList.toggle("hidden",id!==section));
+}
+function showLove(){show("love");}
+function showQuestion(){show("proposal");}
+function answerYes(){
+ document.getElementById("answer").textContent="You have made this moment unforgettable. Thank you for choosing to share your future with me. ❤️";
+ burstHearts();
+}
+function answerOther(){
+ document.getElementById("answer").textContent="Take the time you need. I respect your feelings, and I appreciate your honesty. ❤️";
+}
+function burstHearts(){
+ for(let i=0;i<22;i++){
+  const s=document.createElement("span");s.className="sparkle";s.textContent=["❤️","💖","✨","💕"][i%4];
+  s.style.left=Math.random()*100+"vw";s.style.bottom="-20px";s.style.animationDelay=(Math.random()*1.5)+"s";s.style.fontSize=(16+Math.random()*22)+"px";
+  document.body.appendChild(s);setTimeout(()=>s.remove(),5000);
+ }
+}
+</script>
+</body>
+</html>
